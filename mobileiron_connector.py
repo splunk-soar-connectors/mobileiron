@@ -214,7 +214,7 @@ class MobileIronConnector(BaseConnector):
             return action_result.get_status()
 
         # if there is only one device, then we get a dictionary
-        if type(device_list) == dict:
+        if type(device_list) is dict:
             device_list = [device_list]
 
         action_result.update_summary({MOBILEIRON_JSON_TOTAL_DEVICES: len(device_list)})

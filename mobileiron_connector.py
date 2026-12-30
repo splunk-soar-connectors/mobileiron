@@ -24,7 +24,7 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
 # Imports local to this App
-from mobileiron_consts import *
+import mobileiron_consts as consts
 
 
 # Define the App Class
@@ -42,7 +42,7 @@ class MobileIronConnector(BaseConnector):
         config = self.get_config()
 
         # Base URL
-        self._base_url = config[MOBILEIRON_JSON_DEVICE_URL]
+        self._base_url = config[consts.MOBILEIRON_JSON_DEVICE_URL]
         if self._base_url.endswith("/"):
             self._base_url = self._base_url[:-1]
 
@@ -62,8 +62,8 @@ class MobileIronConnector(BaseConnector):
     def _make_rest_call(self, endpoint, request_params, action_result, method="get"):
         config = self.get_config()
 
-        username = config[MOBILEIRON_JSON_USERNAME]
-        password = config[MOBILEIRON_JSON_PASSSWORD]
+        username = config[consts.MOBILEIRON_JSON_USERNAME]
+        password = config[consts.MOBILEIRON_JSON_PASSSWORD]
 
         # Create the headers
         headers = self._headers
@@ -77,7 +77,7 @@ class MobileIronConnector(BaseConnector):
                     params=request_params,
                     headers=headers,
                     verify=config[phantom.APP_JSON_VERIFY],
-                    timeout=MOBILEIRON_DEFAULT_TIMEOUT,
+                    timeout=consts.MOBILEIRON_DEFAULT_TIMEOUT,
                 )
             else:
                 r = requests.put(
@@ -86,11 +86,11 @@ class MobileIronConnector(BaseConnector):
                     params=request_params,
                     headers=headers,
                     verify=config[phantom.APP_JSON_VERIFY],
-                    timeout=MOBILEIRON_DEFAULT_TIMEOUT,
+                    timeout=consts.MOBILEIRON_DEFAULT_TIMEOUT,
                 )
         except Exception as e:
             return action_result.set_status(
-                phantom.APP_ERROR, MOBILEIRON_ERR_SERVER_CONNECTION, e
+                phantom.APP_ERROR, consts.MOBILEIRON_ERR_SERVER_CONNECTION, e
             ), resp_json
 
         # self.debug_print('REST url: {0}'.format(r.url))
@@ -106,7 +106,7 @@ class MobileIronConnector(BaseConnector):
                 return (
                     action_result.set_status(
                         phantom.APP_ERROR,
-                        MOBILEIRON_ERR_FROM_SERVER,
+                        consts.MOBILEIRON_ERR_FROM_SERVER,
                         status=r.status_code,
                         detail=r.text,
                     ),
@@ -116,7 +116,7 @@ class MobileIronConnector(BaseConnector):
                 return (
                     action_result.set_status(
                         phantom.APP_ERROR,
-                        MOBILEIRON_ERR_FROM_SERVER,
+                        consts.MOBILEIRON_ERR_FROM_SERVER,
                         status=r.status_code,
                         detail=text,
                     ),
@@ -127,14 +127,14 @@ class MobileIronConnector(BaseConnector):
             resp_json = r.json()
         except Exception:
             return action_result.set_status(
-                phantom.APP_ERROR, MOBILEIRON_ERR_JSON_PARSE, data=r.text
+                phantom.APP_ERROR, consts.MOBILEIRON_ERR_JSON_PARSE, data=r.text
             ), None
 
         return phantom.APP_SUCCESS, resp_json
 
     def _test_connectivity(self, param):
         # Progress
-        self.save_progress(MOBILEIRON_USING_BASE_URL, base_url=self._base_url)
+        self.save_progress(consts.MOBILEIRON_USING_BASE_URL, base_url=self._base_url)
 
         # Connectivity
         self.save_progress(phantom.APP_PROG_CONNECTING_TO_ELLIPSES, self._host)
@@ -144,58 +144,66 @@ class MobileIronConnector(BaseConnector):
 
         action_result = ActionResult()
 
-        self.save_progress(MOBILEIRON_MSG_GET_DEVICES_TEST)
+        self.save_progress(consts.MOBILEIRON_MSG_GET_DEVICES_TEST)
 
         ret_val, response = self._make_rest_call(endpoint, request_params, action_result)
 
         if phantom.is_fail(ret_val):
             self.debug_print(action_result.get_message())
             self.set_status(phantom.APP_ERROR, action_result.get_message())
-            self.append_to_message(MOBILEIRON_ERR_CONNECTIVITY_TEST)
+            self.append_to_message(consts.MOBILEIRON_ERR_CONNECTIVITY_TEST)
             return phantom.APP_ERROR
 
-        return self.set_status_save_progress(phantom.APP_SUCCESS, MOBILEIRON_SUCC_CONNECTIVITY_TEST)
+        return self.set_status_save_progress(
+            phantom.APP_SUCCESS, consts.MOBILEIRON_SUCC_CONNECTIVITY_TEST
+        )
 
     def _list_devices(self, param):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         try:
-            offset = int(param[MOBILEIRON_JSON_START_INDEX])
+            offset = int(param[consts.MOBILEIRON_JSON_START_INDEX])
             if offset < 0:
                 return action_result.set_status(
                     phantom.APP_ERROR,
-                    MOBILEIRON_ERR_INVALID_INPUT,
-                    param=MOBILEIRON_JSON_START_INDEX,
+                    consts.MOBILEIRON_ERR_INVALID_INPUT,
+                    param=consts.MOBILEIRON_JSON_START_INDEX,
                 )
         except Exception:
             return action_result.set_status(
-                phantom.APP_ERROR, MOBILEIRON_ERR_INVALID_INPUT, param=MOBILEIRON_JSON_START_INDEX
+                phantom.APP_ERROR,
+                consts.MOBILEIRON_ERR_INVALID_INPUT,
+                param=consts.MOBILEIRON_JSON_START_INDEX,
             )
 
         try:
-            limit = int(param[MOBILEIRON_JSON_LIMIT])
+            limit = int(param[consts.MOBILEIRON_JSON_LIMIT])
             if limit <= 0:
                 return action_result.set_status(
-                    phantom.APP_ERROR, MOBILEIRON_ERR_INVALID_INPUT, param=MOBILEIRON_JSON_LIMIT
+                    phantom.APP_ERROR,
+                    consts.MOBILEIRON_ERR_INVALID_INPUT,
+                    param=consts.MOBILEIRON_JSON_LIMIT,
                 )
         except Exception:
             return action_result.set_status(
-                phantom.APP_ERROR, MOBILEIRON_ERR_INVALID_INPUT, param=MOBILEIRON_JSON_LIMIT
+                phantom.APP_ERROR,
+                consts.MOBILEIRON_ERR_INVALID_INPUT,
+                param=consts.MOBILEIRON_JSON_LIMIT,
             )
 
         # Progress
-        self.save_progress(MOBILEIRON_USING_BASE_URL, base_url=self._base_url)
+        self.save_progress(consts.MOBILEIRON_USING_BASE_URL, base_url=self._base_url)
 
         # Connectivity
         self.save_progress(phantom.APP_PROG_CONNECTING_TO_ELLIPSES, self._host)
 
         endpoint = "/dm/devices"
         request_params = {
-            "offset": str(param[MOBILEIRON_JSON_START_INDEX]),
-            "limit": str(param[MOBILEIRON_JSON_LIMIT]),
+            "offset": str(param[consts.MOBILEIRON_JSON_START_INDEX]),
+            "limit": str(param[consts.MOBILEIRON_JSON_LIMIT]),
         }
 
-        action_result.update_summary({MOBILEIRON_JSON_TOTAL_DEVICES: 0})
+        action_result.update_summary({consts.MOBILEIRON_JSON_TOTAL_DEVICES: 0})
 
         ret_val, response = self._make_rest_call(endpoint, request_params, action_result)
 
@@ -217,7 +225,7 @@ class MobileIronConnector(BaseConnector):
         if type(device_list) is dict:
             device_list = [device_list]
 
-        action_result.update_summary({MOBILEIRON_JSON_TOTAL_DEVICES: len(device_list)})
+        action_result.update_summary({consts.MOBILEIRON_JSON_TOTAL_DEVICES: len(device_list)})
 
         for device in device_list:
             action_result.add_data(device)
@@ -227,17 +235,17 @@ class MobileIronConnector(BaseConnector):
     def _lock_device(self, param):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
-        if not self.__uuid_regex.match(param[MOBILEIRON_JSON_UUID]):
-            return action_result.set_status(phantom.APP_ERROR, MOBILEIRON_ERR_INVALID_UUID)
+        if not self.__uuid_regex.match(param[consts.MOBILEIRON_JSON_UUID]):
+            return action_result.set_status(phantom.APP_ERROR, consts.MOBILEIRON_ERR_INVALID_UUID)
 
         # Progress
-        self.save_progress(MOBILEIRON_USING_BASE_URL, base_url=self._base_url)
+        self.save_progress(consts.MOBILEIRON_USING_BASE_URL, base_url=self._base_url)
 
         # Connectivity
         self.save_progress(phantom.APP_PROG_CONNECTING_TO_ELLIPSES, self._host)
 
-        endpoint = f"/dm/devices/lock/{param[MOBILEIRON_JSON_UUID]}"
-        reason = param.get(MOBILEIRON_JSON_REASON, "")
+        endpoint = f"/dm/devices/lock/{param[consts.MOBILEIRON_JSON_UUID]}"
+        reason = param.get(consts.MOBILEIRON_JSON_REASON, "")
         reason += ". " if reason else ""
         reason += "Locked via Phantom"
         request_params = {"reason": reason}
@@ -261,17 +269,17 @@ class MobileIronConnector(BaseConnector):
     def _unlock_device(self, param):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
-        if not self.__uuid_regex.match(param[MOBILEIRON_JSON_UUID]):
-            return action_result.set_status(phantom.APP_ERROR, MOBILEIRON_ERR_INVALID_UUID)
+        if not self.__uuid_regex.match(param[consts.MOBILEIRON_JSON_UUID]):
+            return action_result.set_status(phantom.APP_ERROR, consts.MOBILEIRON_ERR_INVALID_UUID)
 
         # Progress
-        self.save_progress(MOBILEIRON_USING_BASE_URL, base_url=self._base_url)
+        self.save_progress(consts.MOBILEIRON_USING_BASE_URL, base_url=self._base_url)
 
         # Connectivity
         self.save_progress(phantom.APP_PROG_CONNECTING_TO_ELLIPSES, self._host)
 
-        endpoint = f"/dm/devices/unlock/{param[MOBILEIRON_JSON_UUID]}"
-        reason = param.get(MOBILEIRON_JSON_REASON, "")
+        endpoint = f"/dm/devices/unlock/{param[consts.MOBILEIRON_JSON_UUID]}"
+        reason = param.get(consts.MOBILEIRON_JSON_REASON, "")
         reason += ". " if reason else ""
         reason += "Unlocked via Phantom"
         request_params = {"reason": reason}
@@ -295,16 +303,16 @@ class MobileIronConnector(BaseConnector):
     def _get_system_info(self, param):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
-        if not self.__uuid_regex.match(param[MOBILEIRON_JSON_UUID]):
-            return action_result.set_status(phantom.APP_ERROR, MOBILEIRON_ERR_INVALID_UUID)
+        if not self.__uuid_regex.match(param[consts.MOBILEIRON_JSON_UUID]):
+            return action_result.set_status(phantom.APP_ERROR, consts.MOBILEIRON_ERR_INVALID_UUID)
 
         # Progress
-        self.save_progress(MOBILEIRON_USING_BASE_URL, base_url=self._base_url)
+        self.save_progress(consts.MOBILEIRON_USING_BASE_URL, base_url=self._base_url)
 
         # Connectivity
         self.save_progress(phantom.APP_PROG_CONNECTING_TO_ELLIPSES, self._host)
 
-        endpoint = f"/dm/devices/{param[MOBILEIRON_JSON_UUID]}"
+        endpoint = f"/dm/devices/{param[consts.MOBILEIRON_JSON_UUID]}"
 
         ret_val, response = self._make_rest_call(endpoint, None, action_result)
 

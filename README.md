@@ -1,10 +1,10 @@
 # MobileIron
 
-Publisher: Splunk Community \
-Connector Version: 2.0.1 \
-Product Vendor: MobileIron \
-Product Name: MobileIron \
-Minimum Product Version: 5.1.0
+Publisher: Splunk Community <br>
+Connector Version: 2.0.1 <br>
+Product Vendor: MobileIron <br>
+Product Name: MobileIron <br>
+Minimum Product Version: 7.0.0
 
 This app allows endpoint management on MobileIron by implementing containment and investigative actions
 
@@ -21,17 +21,17 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity. This action runs a quick query on the device to check the connection and credentials \
-[list devices](#action-list-devices) - Get a list of active devices \
-[lock device](#action-lock-device) - Lock the device \
-[unlock device](#action-unlock-device) - Unlock the device \
+[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity. This action runs a quick query on the device to check the connection and credentials <br>
+[list devices](#action-list-devices) - Get a list of active devices <br>
+[lock device](#action-lock-device) - Lock the device <br>
+[unlock device](#action-unlock-device) - Unlock the device <br>
 [get system info](#action-get-system-info) - Get info about a device
 
 ## action: 'test connectivity'
 
 Validate the asset configuration for connectivity. This action runs a quick query on the device to check the connection and credentials
 
-Type: **test** \
+Type: **test** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -46,7 +46,7 @@ No Output
 
 Get a list of active devices
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -123,7 +123,7 @@ action_result.data.\*.temporarySessionOnly | boolean | | |
 
 Lock the device
 
-Type: **contain** \
+Type: **contain** <br>
 Read only: **False**
 
 #### Action Parameters
@@ -148,7 +148,7 @@ summary.total_objects_successful | numeric | | |
 
 Unlock the device
 
-Type: **correct** \
+Type: **correct** <br>
 Read only: **False**
 
 #### Action Parameters
@@ -173,7 +173,7 @@ summary.total_objects_successful | numeric | | |
 
 Get info about a device
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -250,7 +250,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2025 Splunk Inc.
+Copyright 2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

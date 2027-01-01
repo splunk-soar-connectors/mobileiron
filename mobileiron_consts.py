@@ -1,4 +1,4 @@
-# File: mobileiron_consts.py
+# This source file is mobileiron_consts.py.
 #
 # Copyright (c) 2016-2025 Splunk Inc.
 #

@@ -1,4 +1,4 @@
-# File: mobileiron_connector.py
+# This source file is mobileiron_connector.py.
 #
 # Copyright (c) 2016-2025 Splunk Inc.
 #
@@ -92,8 +92,6 @@ class MobileIronConnector(BaseConnector):
             return action_result.set_status(
                 phantom.APP_ERROR, consts.MOBILEIRON_ERR_SERVER_CONNECTION, e
             ), resp_json
-
-        # self.debug_print('REST url: {0}'.format(r.url))
 
         if r.status_code != requests.codes.ok:  # pylint: disable=E1101
             try:
